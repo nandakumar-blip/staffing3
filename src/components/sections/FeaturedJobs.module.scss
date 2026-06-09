@@ -1,0 +1,53 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background: var(--color-surface);
+}
+
+.header {
+  @include flex-between;
+  align-items: flex-start;
+  margin-bottom: $space-xl;
+  gap: $space-lg;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.eyebrow {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: $space-xs;
+}
+
+.title {
+  @include heading($font-size-3xl);
+  margin-bottom: $space-sm;
+}
+
+.subtitle {
+  font-size: $font-size-base;
+  color: var(--color-text-secondary);
+  max-width: 480px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-lg;
+  margin-bottom: $space-xl;
+
+  @include desktop { grid-template-columns: repeat(2, 1fr); }
+  @include mobile  { grid-template-columns: 1fr; }
+}
+
+.footer {
+  text-align: center;
+}

@@ -1,0 +1,360 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.page {
+  min-height: 100vh;
+  padding-top: calc(#{$navbar-height} + #{$space-lg});
+  padding-bottom: $space-2xl;
+  background: var(--color-surface);
+}
+
+// ─── Breadcrumb ───────────────────────────────────────────────────────────
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  font-size: $font-size-sm;
+  color: var(--color-text-secondary);
+  margin-bottom: $space-xl;
+  flex-wrap: wrap;
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-primary);
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  transition: gap $transition-fast;
+  &:hover { gap: 2px; }
+}
+
+.breadcrumbSep {
+  opacity: 0.4;
+}
+
+// ─── Layout ───────────────────────────────────────────────────────────────
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: $space-xl;
+  align-items: start;
+  margin-bottom: $space-2xl;
+
+  @include desktop { grid-template-columns: 1fr 300px; }
+  @include tablet  { grid-template-columns: 1fr; }
+}
+
+// ─── Main ─────────────────────────────────────────────────────────────────
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+// ─── Job Header ───────────────────────────────────────────────────────────
+.jobHeader {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+  padding: $space-xl;
+}
+
+.headerTop {
+  display: flex;
+  gap: $space-lg;
+  margin-bottom: $space-xl;
+  align-items: flex-start;
+
+  @include mobile { flex-direction: column; }
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: white;
+  flex-shrink: 0;
+}
+
+.headerMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.badges {
+  display: flex;
+  gap: $space-sm;
+  flex-wrap: wrap;
+  margin-bottom: $space-sm;
+}
+
+.urgentBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: $font-weight-semibold;
+  padding: 4px 10px;
+  border-radius: $radius-full;
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.remoteBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: $font-weight-semibold;
+  padding: 4px 10px;
+  border-radius: $radius-full;
+  background: var(--color-secondary-light);
+  color: var(--color-secondary);
+}
+
+.jobTitle {
+  @include heading($font-size-2xl);
+  margin-bottom: $space-sm;
+
+  @include mobile { font-size: $font-size-xl; }
+}
+
+.companyRow {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  font-size: $font-size-sm;
+  color: var(--color-text-secondary);
+  flex-wrap: wrap;
+}
+
+.company {
+  font-weight: $font-weight-medium;
+  color: var(--color-text-primary);
+}
+
+.metaDot { opacity: 0.4; }
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-md;
+  padding-top: $space-lg;
+  border-top: 1px solid var(--color-border);
+
+  @include desktop { grid-template-columns: repeat(2, 1fr); }
+  @include mobile  { grid-template-columns: repeat(2, 1fr); }
+}
+
+.metaItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-sm;
+}
+
+.metaIcon {
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.metaLabel {
+  font-size: $font-size-xs;
+  color: var(--color-text-secondary);
+  margin-bottom: 2px;
+}
+
+.metaValue {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text-primary);
+}
+
+// ─── Content Sections ─────────────────────────────────────────────────────
+.section {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+  padding: $space-xl;
+}
+
+.sectionTitle {
+  @include heading($font-size-xl, $font-weight-bold);
+  margin-bottom: $space-lg;
+  padding-bottom: $space-md;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  p {
+    font-size: $font-size-base;
+    color: var(--color-text-secondary);
+    line-height: $line-height-relaxed;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-sm;
+    font-size: $font-size-base;
+    color: var(--color-text-secondary);
+    line-height: $line-height-relaxed;
+  }
+}
+
+.checkIcon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkIconGreen {
+  color: var(--color-secondary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+// ─── Sidebar ──────────────────────────────────────────────────────────────
+.sidebar {
+  position: sticky;
+  top: calc(#{$navbar-height} + #{$space-lg});
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  @include tablet { position: static; }
+}
+
+.applyCard {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.applyCompany {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding-bottom: $space-md;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.applyAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: white;
+  flex-shrink: 0;
+}
+
+.applyTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+  @include truncate(1);
+}
+
+.applyCompanyName {
+  font-size: $font-size-xs;
+  color: var(--color-text-secondary);
+}
+
+.applySalary {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.applyNote {
+  font-size: $font-size-xs;
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: $line-height-relaxed;
+}
+
+.shareCard {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+  padding: $space-lg;
+}
+
+.shareTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text-primary);
+  margin-bottom: $space-md;
+}
+
+.shareLinks {
+  display: flex;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.shareLink {
+  flex: 1;
+  text-align: center;
+  padding: $space-sm;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-md;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: all $transition-fast;
+  min-width: 70px;
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+  }
+}
+
+// ─── Related Jobs ─────────────────────────────────────────────────────────
+.related {
+  margin-top: $space-xl;
+}
+
+.relatedTitle {
+  @include heading($font-size-2xl);
+  margin-bottom: $space-lg;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-md;
+
+  @include desktop { grid-template-columns: repeat(2, 1fr); }
+  @include mobile  { grid-template-columns: 1fr; }
+}

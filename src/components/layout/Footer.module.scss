@@ -1,0 +1,182 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.footer {
+  background: #0f172a;
+  color: rgba(255, 255, 255, 0.7);
+  padding-top: $space-2xl;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+  gap: $space-2xl;
+  padding-bottom: $space-2xl;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  @include desktop {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: $space-xl;
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-lg;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brand {
+  @include desktop { grid-column: 1 / -1; }
+  @include tablet { grid-column: 1 / -1; }
+}
+
+.logo {
+  @include flex-start;
+  gap: $space-sm;
+  text-decoration: none;
+  margin-bottom: $space-md;
+  color: white;
+}
+
+.logoIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-md;
+  background: var(--color-primary);
+  color: white;
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.logo span {
+  font-family: $font-heading;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: white;
+}
+
+.tagline {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: $line-height-relaxed;
+  margin-bottom: $space-lg;
+  max-width: 280px;
+}
+
+.social {
+  @include flex-start;
+  gap: $space-sm;
+}
+
+.socialLink {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  @include flex-center;
+  transition: background $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+}
+
+.linksGroup {
+  h3 {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: $space-md;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  li a {
+    font-size: $font-size-sm;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: white;
+    }
+  }
+}
+
+.contact {
+  h3 {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: $space-md;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  li {
+    @include flex-start;
+    gap: $space-sm;
+    align-items: flex-start;
+    font-size: $font-size-sm;
+    color: rgba(255, 255, 255, 0.6);
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: color $transition-fast;
+
+      &:hover { color: white; }
+    }
+  }
+}
+
+.bottom {
+  @include flex-between;
+  padding-block: $space-lg;
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.35);
+
+  @include mobile {
+    flex-direction: column;
+    gap: $space-md;
+    text-align: center;
+  }
+}
+
+.legal {
+  @include flex-start;
+  gap: $space-lg;
+
+  a {
+    color: rgba(255, 255, 255, 0.35);
+    text-decoration: none;
+    transition: color $transition-fast;
+    &:hover { color: rgba(255, 255, 255, 0.7); }
+  }
+}

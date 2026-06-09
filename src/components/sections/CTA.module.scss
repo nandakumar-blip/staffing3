@@ -1,0 +1,85 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background: var(--color-surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-lg;
+  border-radius: $radius-xl;
+  overflow: hidden;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    border-radius: $radius-lg;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  padding: $space-2xl;
+  background: var(--color-primary);
+  color: white;
+
+  @include tablet { padding: $space-xl $space-lg; }
+}
+
+.panelGreen {
+  background: var(--color-secondary);
+}
+
+.iconWrap {
+  width: 60px;
+  height: 60px;
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.panelTitle {
+  font-family: $font-heading;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: white;
+  line-height: $line-height-snug;
+
+  @include tablet { font-size: $font-size-xl; }
+}
+
+.panelDesc {
+  font-size: $font-size-base;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: $line-height-relaxed;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  flex: 1;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    font-size: $font-size-sm;
+    color: rgba(255, 255, 255, 0.9);
+
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      flex-shrink: 0;
+    }
+  }
+}

@@ -1,0 +1,134 @@
+@use 'reset';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ─── CSS Custom Properties ─────────────────────────────────────────────────
+:root {
+  --color-primary:          #{$primary};
+  --color-primary-light:    #{$primary-light};
+  --color-primary-dark:     #{$primary-dark};
+  --color-secondary:        #{$secondary};
+  --color-secondary-light:  #{$secondary-light};
+  --color-accent:           #{$accent};
+  --color-text-primary:     #{$text-primary};
+  --color-text-secondary:   #{$text-secondary};
+  --color-background:       #{$background};
+  --color-surface:          #{$surface};
+  --color-border:           #{$border};
+  --color-white:            #{$white};
+}
+
+// ─── Global Base ───────────────────────────────────────────────────────────
+body {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  line-height: $line-height-normal;
+}
+
+// ─── Typography ────────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  line-height: $line-height-tight;
+  color: var(--color-text-primary);
+}
+
+p {
+  color: var(--color-text-secondary);
+  line-height: $line-height-relaxed;
+}
+
+// ─── Focus Styles ──────────────────────────────────────────────────────────
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+// ─── Selection ─────────────────────────────────────────────────────────────
+::selection {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+// ─── Scrollbar ─────────────────────────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: $radius-full;
+
+  &:hover {
+    background: var(--color-text-secondary);
+  }
+}
+
+// ─── Container Utility ─────────────────────────────────────────────────────
+.container {
+  @include container;
+}
+
+// ─── Section Utility ───────────────────────────────────────────────────────
+.section {
+  @include section-padding;
+}
+
+// ─── Skip Link (Accessibility) ─────────────────────────────────────────────
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: $space-md;
+  background: var(--color-primary);
+  color: $white;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  font-weight: $font-weight-semibold;
+  z-index: $z-toast;
+  transition: top $transition-fast;
+
+  &:focus {
+    top: $space-md;
+  }
+}
+
+// ─── Skeleton Animation ────────────────────────────────────────────────────
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ─── Float Animation (for Hero cards) ─────────────────────────────────────
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+// ─── Fade In ───────────────────────────────────────────────────────────────
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ─── Counter Animation ─────────────────────────────────────────────────────
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,170 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+  }
+
+  &.featured {
+    border-color: var(--color-primary);
+    background: linear-gradient(135deg, white 0%, var(--color-primary-light) 100%);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-md;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: white;
+  flex-shrink: 0;
+  background: var(--color-primary);
+
+  &[data-industry='Healthcare'] { background: #1D9E75; }
+  &[data-industry='Finance']    { background: #534AB7; }
+  &[data-industry='Marketing']  { background: #d69e2e; }
+  &[data-industry='Operations'] { background: #6b7280; }
+  &[data-industry='Sales']      { background: #ef4444; }
+}
+
+.meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.company {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+  @include truncate(1);
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $font-size-xs;
+  color: var(--color-text-secondary);
+}
+
+.badges {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.urgentBadge,
+.remoteBadge {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: $font-weight-semibold;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+  white-space: nowrap;
+}
+
+.urgentBadge {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.remoteBadge {
+  background: var(--color-secondary-light);
+  color: var(--color-secondary);
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text-primary);
+  line-height: $line-height-snug;
+  @include truncate(2);
+  flex: 1;
+}
+
+.industry {
+  font-size: $font-size-xs;
+  color: var(--color-text-secondary);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  flex-wrap: wrap;
+  margin-top: $space-xs;
+  padding-top: $space-sm;
+  border-top: 1px solid var(--color-border);
+}
+
+// ─── Type Badge Colors ─────────────────────────────────────────────────────
+.typeBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: $font-weight-semibold;
+  padding: 3px 10px;
+  border-radius: $radius-full;
+}
+
+.fulltime {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.contract {
+  background: rgba(83, 74, 183, 0.1);
+  color: #534AB7;
+}
+
+.temp {
+  background: rgba(214, 158, 46, 0.12);
+  color: #b7891a;
+}
+
+.temptohire {
+  background: var(--color-secondary-light);
+  color: var(--color-secondary);
+}
+
+.salary {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text-primary);
+  margin-left: auto;
+}
+
+.posted {
+  font-size: $font-size-xs;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}

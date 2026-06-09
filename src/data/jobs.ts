@@ -1,0 +1,413 @@
+import { Job } from '@/types';
+
+export const jobs: Job[] = [
+  {
+    id: 'job-001',
+    title: 'Senior Full Stack Engineer',
+    company: 'TechNova Systems',
+    companyInitials: 'TN',
+    location: 'Austin, TX',
+    type: 'full-time',
+    salary: { min: 130000, max: 170000, currency: 'USD' },
+    industry: 'Technology',
+    description: `TechNova Systems is seeking a seasoned Senior Full Stack Engineer to join our product team. You'll be building scalable web applications that serve millions of users globally. You'll work across the entire stack — from crafting pixel-perfect UI components to architecting robust backend services.
+
+Our engineering culture values autonomy, clear communication, and shipping fast without cutting corners. You'll collaborate closely with product managers, designers, and other engineers in a fully async-friendly environment.`,
+    requirements: [
+      '5+ years of professional software engineering experience',
+      'Strong proficiency in TypeScript, React, and Node.js',
+      'Experience with PostgreSQL and Redis',
+      'Familiarity with AWS or GCP cloud infrastructure',
+      'Track record of leading technical projects end-to-end',
+      'Experience with CI/CD pipelines and DevOps practices',
+    ],
+    benefits: [
+      'Competitive salary + equity package',
+      'Fully remote with quarterly offsites',
+      '100% covered health, dental, and vision',
+      '$3,000 annual learning & development budget',
+      'Unlimited PTO with mandatory 2-week minimum',
+      'Top-of-the-line home office stipend',
+    ],
+    postedAt: '2026-05-28',
+    remote: true,
+    featured: true,
+    urgency: 'urgent',
+  },
+  {
+    id: 'job-002',
+    title: 'Registered Nurse – ICU',
+    company: 'Meridian Health Network',
+    companyInitials: 'MH',
+    location: 'Chicago, IL',
+    type: 'temp-to-hire',
+    salary: { min: 75000, max: 98000, currency: 'USD' },
+    industry: 'Healthcare',
+    description: `Meridian Health Network is one of the Midwest's largest integrated health systems. We're seeking experienced Registered Nurses for our Intensive Care Unit at our flagship Chicago campus.
+
+This temp-to-hire role is ideal for nurses looking to secure a permanent position with an industry-leading hospital system. Our ICU team is known for its collaborative culture and commitment to evidence-based practice.`,
+    requirements: [
+      'Current RN licensure in Illinois (or compact state)',
+      '2+ years of ICU or critical care nursing experience',
+      'BLS, ACLS, and PALS certifications required',
+      'Proficiency with Epic EMR system',
+      'Ability to work 3x12-hour shifts per week',
+      'Strong assessment and critical thinking skills',
+    ],
+    benefits: [
+      'Competitive hourly rate with overtime opportunities',
+      'Hospital-sponsored health benefits on conversion',
+      'Free parking and subsidized cafeteria',
+      'Tuition reimbursement up to $5,000/year',
+      'Clinical ladder advancement program',
+      'Employee wellness program',
+    ],
+    postedAt: '2026-06-01',
+    remote: false,
+    featured: true,
+    urgency: 'urgent',
+  },
+  {
+    id: 'job-003',
+    title: 'Financial Analyst – FP&A',
+    company: 'Apex Capital Group',
+    companyInitials: 'AC',
+    location: 'New York, NY',
+    type: 'full-time',
+    salary: { min: 85000, max: 115000, currency: 'USD' },
+    industry: 'Finance',
+    description: `Apex Capital Group is a mid-market private equity firm managing $4B+ AUM. Our FP&A team is the backbone of our investment decision-making process.
+
+As a Financial Analyst, you'll build complex financial models, prepare board-level reporting packages, and support portfolio company performance monitoring. This is a high-visibility role with direct exposure to the firm's partners.`,
+    requirements: [
+      "Bachelor's degree in Finance, Accounting, or Economics",
+      '2-4 years in investment banking, PE, or corporate finance',
+      'Expert-level Excel and PowerPoint skills',
+      'Experience with financial modeling and DCF analysis',
+      'CFA Level I progress preferred',
+      'Strong attention to detail and ability to meet tight deadlines',
+    ],
+    benefits: [
+      'Base salary + performance bonus (20-35% target)',
+      'Comprehensive medical, dental, vision',
+      '401(k) with 5% company match',
+      'Co-investment opportunities for senior analysts',
+      'Premium health club membership',
+      'Flexible hybrid work arrangement',
+    ],
+    postedAt: '2026-05-20',
+    remote: false,
+    featured: true,
+  },
+  {
+    id: 'job-004',
+    title: 'Digital Marketing Manager',
+    company: 'BrightSpark Agency',
+    companyInitials: 'BS',
+    location: 'Remote',
+    type: 'full-time',
+    salary: { min: 72000, max: 95000, currency: 'USD' },
+    industry: 'Marketing',
+    description: `BrightSpark Agency is a fast-growing digital marketing agency serving DTC brands across e-commerce, SaaS, and consumer goods verticals.
+
+We're looking for a Digital Marketing Manager who thrives on data, loves testing, and can translate numbers into compelling narratives for clients. You'll own the strategy and execution across paid social, SEO, and email for a portfolio of 8-12 accounts.`,
+    requirements: [
+      '4+ years in digital marketing, agency experience preferred',
+      'Hands-on experience with Meta Ads, Google Ads, TikTok Ads',
+      'Proficiency in Google Analytics 4 and data visualization tools',
+      'Experience managing $500K+ monthly ad spend',
+      'Strong copywriting and creative briefing skills',
+      'Proven track record of scaling ROAS for e-commerce clients',
+    ],
+    benefits: [
+      'Fully remote with flexible hours',
+      'Performance bonuses tied to client results',
+      'Health and dental coverage',
+      '$1,500 tool and software allowance',
+      'Annual team retreat',
+      'Access to premium marketing conferences',
+    ],
+    postedAt: '2026-06-02',
+    remote: true,
+    featured: true,
+  },
+  {
+    id: 'job-005',
+    title: 'Warehouse Operations Supervisor',
+    company: 'SwiftLogix Fulfillment',
+    companyInitials: 'SL',
+    location: 'Phoenix, AZ',
+    type: 'full-time',
+    salary: { min: 55000, max: 70000, currency: 'USD' },
+    industry: 'Operations',
+    description: `SwiftLogix Fulfillment operates a 400,000 sq ft warehouse processing over 50,000 orders daily for major e-commerce brands. We're scaling rapidly and need an Operations Supervisor to lead our night shift team.
+
+You'll oversee a team of 25-40 associates, ensuring order accuracy, safety compliance, and throughput KPIs are consistently met. This is a stepping stone into senior operations leadership for the right candidate.`,
+    requirements: [
+      '3+ years in warehouse, distribution, or logistics operations',
+      'Experience supervising teams of 20+ employees',
+      'Proficiency with WMS systems (preferably Manhattan or SAP)',
+      'OSHA 30 certification or willingness to obtain',
+      'Strong data literacy and comfort with Excel/Google Sheets',
+      'Availability for night shift (6pm-6am, 4 days on / 3 days off)',
+    ],
+    benefits: [
+      'Night shift differential (+$3/hr)',
+      'Medical, dental, vision from day one',
+      '401(k) with 4% match',
+      'Paid training and leadership development program',
+      'Annual performance review with merit increases',
+      'Employee referral bonuses',
+    ],
+    postedAt: '2026-05-25',
+    remote: false,
+    featured: true,
+  },
+  {
+    id: 'job-006',
+    title: 'Enterprise Account Executive',
+    company: 'Stratum SaaS',
+    companyInitials: 'SS',
+    location: 'San Francisco, CA',
+    type: 'full-time',
+    salary: { min: 120000, max: 150000, currency: 'USD' },
+    industry: 'Sales',
+    description: `Stratum SaaS provides workflow automation solutions to Fortune 500 companies. With $120M in ARR and 40% YoY growth, we're expanding our enterprise sales team.
+
+As an Enterprise AE, you'll own a territory of 50-75 target accounts in the $1B+ revenue segment. Average deal size is $250K-$1.5M ARR. You'll work closely with Solutions Engineers and Customer Success to drive complex, multi-stakeholder sales cycles.`,
+    requirements: [
+      '5+ years in B2B SaaS enterprise sales',
+      'Consistent track record of $1M+ annual quota attainment',
+      'Experience with 6-12 month enterprise sales cycles',
+      'Proficiency with Salesforce CRM and sales engagement tools',
+      'Strong executive presence and C-suite communication skills',
+      'Experience selling to procurement, IT, and Operations buyers',
+    ],
+    benefits: [
+      '$120-150K base + uncapped commission (OTE $240-300K)',
+      'Equity package with 4-year vest',
+      'Platinum health benefits',
+      'President\'s Club for top performers',
+      'Monthly travel and entertainment budget',
+      'Hybrid work (3 days in SF office)',
+    ],
+    postedAt: '2026-06-03',
+    remote: false,
+    featured: true,
+  },
+  {
+    id: 'job-007',
+    title: 'DevOps Engineer',
+    company: 'CloudPath Technologies',
+    companyInitials: 'CP',
+    location: 'Seattle, WA',
+    type: 'contract',
+    salary: { min: 95000, max: 130000, currency: 'USD' },
+    industry: 'Technology',
+    description: `CloudPath Technologies is migrating a large-scale monolith to a microservices architecture on Kubernetes. We need an experienced DevOps Engineer on a 12-month contract to lead the infrastructure modernization effort.
+
+You'll design and implement CI/CD pipelines, manage Kubernetes clusters, and ensure observability across 50+ services. This is a highly technical role with strong potential for contract-to-hire.`,
+    requirements: [
+      '4+ years in DevOps, SRE, or platform engineering',
+      'Deep expertise in Kubernetes and Helm chart management',
+      'Strong experience with Terraform and infrastructure-as-code',
+      'Proficiency with Prometheus, Grafana, and ELK stack',
+      'Experience with GitHub Actions or GitLab CI/CD',
+      'AWS or GCP professional-level certification preferred',
+    ],
+    benefits: [
+      'Competitive contract hourly rate ($65-90/hr W2)',
+      'Remote-first with flexible scheduling',
+      'Access to AWS/GCP training credits',
+      'Potential for direct hire at contract end',
+      'Work with a modern tech stack',
+    ],
+    postedAt: '2026-05-30',
+    remote: true,
+    featured: false,
+    urgency: 'urgent',
+  },
+  {
+    id: 'job-008',
+    title: 'Physical Therapist',
+    company: 'ReVive Rehabilitation Centers',
+    companyInitials: 'RR',
+    location: 'Dallas, TX',
+    type: 'temp-to-hire',
+    salary: { min: 70000, max: 88000, currency: 'USD' },
+    industry: 'Healthcare',
+    description: `ReVive Rehabilitation Centers operates 32 outpatient clinics across Texas, specializing in orthopedic and sports medicine rehabilitation.
+
+We're seeking a licensed Physical Therapist to join our flagship Dallas clinic on a temp-to-hire basis. You'll manage a caseload of 12-16 patients per day and have access to state-of-the-art equipment including INDIBA, blood flow restriction, and aquatic therapy.`,
+    requirements: [
+      'DPT from an accredited program',
+      'Current Texas PT license (or eligible for reciprocity)',
+      '1+ years of outpatient orthopedic experience',
+      'Experience with post-surgical ACL and shoulder cases',
+      'Strong patient communication and documentation skills',
+      'Dry needling certification a plus',
+    ],
+    benefits: [
+      'Competitive salary with performance bonuses',
+      'Health and dental insurance on conversion',
+      'Student loan repayment assistance',
+      'CEU allowance and paid conference time',
+      'Flexible scheduling with no evening/weekend requirements',
+      'Mentorship from senior clinicians',
+    ],
+    postedAt: '2026-05-22',
+    remote: false,
+    featured: false,
+  },
+  {
+    id: 'job-009',
+    title: 'Risk & Compliance Analyst',
+    company: 'Cornerstone Bank & Trust',
+    companyInitials: 'CB',
+    location: 'Charlotte, NC',
+    type: 'full-time',
+    salary: { min: 65000, max: 85000, currency: 'USD' },
+    industry: 'Finance',
+    description: `Cornerstone Bank & Trust is a $12B asset regional bank seeking a Risk & Compliance Analyst to support our BSA/AML and regulatory compliance programs.
+
+You'll conduct transaction monitoring reviews, assist with regulatory examinations, and help develop and maintain compliance policies. This role offers strong exposure to senior leadership and excellent growth potential within our compliance team.`,
+    requirements: [
+      "Bachelor's degree in Finance, Business, or related field",
+      '2+ years in bank compliance, audit, or risk management',
+      'Knowledge of BSA, AML, OFAC, and CRA regulations',
+      'Experience with AML monitoring systems (Actimize preferred)',
+      'CAMS certification preferred or in progress',
+      'Strong analytical and report-writing skills',
+    ],
+    benefits: [
+      'Competitive salary + annual bonus',
+      'Full benefits package from day one',
+      '401(k) with 6% match',
+      'Tuition reimbursement for compliance certifications',
+      'Hybrid work (2 days remote)',
+      'Clear path to Senior Analyst within 18-24 months',
+    ],
+    postedAt: '2026-05-18',
+    remote: false,
+    featured: false,
+  },
+  {
+    id: 'job-010',
+    title: 'UX/UI Designer',
+    company: 'Flux Product Studio',
+    companyInitials: 'FP',
+    location: 'Remote',
+    type: 'contract',
+    salary: { min: 80000, max: 110000, currency: 'USD' },
+    industry: 'Technology',
+    description: `Flux Product Studio is a boutique product design consultancy working with early-stage startups and established tech companies. We're bringing on a UX/UI Designer for a 6-month engagement supporting a Series B fintech client.
+
+You'll own the end-to-end design process from research and wireframes to polished Figma prototypes. Deliverables include a redesigned onboarding flow, dashboard, and mobile app screens.`,
+    requirements: [
+      '4+ years of UX/UI design experience, preferably in fintech',
+      'Expert proficiency in Figma',
+      'Strong portfolio demonstrating user research and visual design',
+      'Experience with design systems and component libraries',
+      'Ability to collaborate async with distributed engineering teams',
+      'Familiarity with accessibility standards (WCAG 2.1)',
+    ],
+    benefits: [
+      'Competitive contract rate',
+      'Fully remote and async-friendly',
+      'Exposure to high-growth fintech clients',
+      'Flexible hours across US timezones',
+    ],
+    postedAt: '2026-06-04',
+    remote: true,
+    featured: false,
+  },
+  {
+    id: 'job-011',
+    title: 'Supply Chain Coordinator',
+    company: 'NorthStar Manufacturing',
+    companyInitials: 'NM',
+    location: 'Detroit, MI',
+    type: 'temp',
+    salary: { min: 45000, max: 58000, currency: 'USD' },
+    industry: 'Operations',
+    description: `NorthStar Manufacturing is a Tier 1 automotive parts supplier seeking a Supply Chain Coordinator for a 6-month temporary assignment covering a maternity leave.
+
+You'll coordinate inbound and outbound logistics, manage supplier purchase orders, and support inventory accuracy initiatives. This is a fast-paced, high-accountability role in a lean manufacturing environment.`,
+    requirements: [
+      '2+ years in supply chain, procurement, or logistics',
+      'Experience with ERP systems (SAP or Oracle preferred)',
+      'Strong Excel skills including VLOOKUP and pivot tables',
+      'Ability to manage multiple priorities in a fast-paced environment',
+      'Excellent vendor communication and negotiation skills',
+      'APICS CSCP or CPIM certification a strong plus',
+    ],
+    benefits: [
+      'Competitive temporary hourly rate',
+      'Optional health benefits through staffing agency',
+      'Potential for extension or direct hire',
+      'On-site parking included',
+    ],
+    postedAt: '2026-06-05',
+    remote: false,
+    featured: false,
+  },
+  {
+    id: 'job-012',
+    title: 'Regional Sales Manager',
+    company: 'Pinnacle Medical Devices',
+    companyInitials: 'PM',
+    location: 'Atlanta, GA',
+    type: 'full-time',
+    salary: { min: 100000, max: 130000, currency: 'USD' },
+    industry: 'Sales',
+    description: `Pinnacle Medical Devices is a leading manufacturer of orthopedic implants and surgical instruments. We're seeking a Regional Sales Manager to lead our Southeast territory, covering GA, FL, TN, and SC.
+
+You'll manage a team of 8 territory reps and own $18M in annual revenue. This role requires strong clinical acumen — you'll be in the OR weekly supporting complex orthopedic procedures. The ideal candidate is a proven medical device sales leader who excels at coaching and developing field talent.`,
+    requirements: [
+      '7+ years in medical device sales, 2+ in a management role',
+      'Orthopedic or surgical experience strongly preferred',
+      'Proven track record of building and coaching high-performing sales teams',
+      'Ability to travel 50-60% across the Southeast territory',
+      'Strong relationships with orthopedic surgeons and hospital procurement',
+      'BS/BA required; MBA a plus',
+    ],
+    benefits: [
+      'Base $100-130K + quarterly commission (OTE $190-220K)',
+      'Comprehensive benefits including supplemental life insurance',
+      'Company car or auto allowance ($800/month)',
+      'Equity participation plan',
+      'Presidents Club incentive trip',
+      '401(k) with 5% match and profit sharing',
+    ],
+    postedAt: '2026-05-15',
+    remote: false,
+    featured: false,
+  },
+];
+
+export const getFeaturedJobs = (): Job[] =>
+  jobs.filter((job) => job.featured).slice(0, 6);
+
+export const getJobById = (id: string): Job | undefined =>
+  jobs.find((job) => job.id === id);
+
+export const getRelatedJobs = (job: Job, limit = 3): Job[] =>
+  jobs
+    .filter((j) => j.id !== job.id && (j.industry === job.industry || j.type === job.type))
+    .slice(0, limit);
+
+export const INDUSTRIES = [
+  'Technology',
+  'Healthcare',
+  'Finance',
+  'Marketing',
+  'Operations',
+  'Sales',
+];
+
+export const JOB_TYPES = [
+  { value: 'full-time', label: 'Full Time' },
+  { value: 'contract', label: 'Contract' },
+  { value: 'temp', label: 'Temporary' },
+  { value: 'temp-to-hire', label: 'Temp to Hire' },
+];

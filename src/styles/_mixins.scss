@@ -1,0 +1,160 @@
+@use 'variables' as *;
+
+// ─── Responsive Breakpoints ────────────────────────────────────────────────
+@mixin mobile  { @media (max-width: #{$mobile})  { @content; } }
+@mixin tablet  { @media (max-width: #{$tablet})  { @content; } }
+@mixin desktop { @media (max-width: #{$desktop}) { @content; } }
+@mixin wide    { @media (min-width: #{$wide})    { @content; } }
+
+// ─── Container ─────────────────────────────────────────────────────────────
+@mixin container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+
+  @include tablet { padding-inline: $space-md; }
+  @include mobile { padding-inline: $space-md; }
+}
+
+// ─── Flex Utilities ────────────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+// ─── Grid ──────────────────────────────────────────────────────────────────
+@mixin grid($cols: 2, $gap: $space-lg) {
+  display: grid;
+  grid-template-columns: repeat(#{$cols}, 1fr);
+  gap: $gap;
+}
+
+// ─── Typography ────────────────────────────────────────────────────────────
+@mixin heading($size: $font-size-2xl, $weight: $font-weight-bold) {
+  font-family: $font-heading;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height-tight;
+  color: var(--color-text-primary);
+}
+
+@mixin body-text($size: $font-size-base) {
+  font-family: $font-body;
+  font-size: $size;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-relaxed;
+  color: var(--color-text-secondary);
+}
+
+// ─── Section Spacing ───────────────────────────────────────────────────────
+@mixin section-padding {
+  padding-block: $space-2xl;
+
+  @include tablet { padding-block: $space-xl; }
+  @include mobile { padding-block: $space-lg; }
+}
+
+// ─── Card ──────────────────────────────────────────────────────────────────
+@mixin card($padding: $space-lg) {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+  padding: $padding;
+  transition: box-shadow $transition-base, transform $transition-base, border-color $transition-base;
+}
+
+// ─── Button Base ───────────────────────────────────────────────────────────
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  font-family: $font-body;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  border-radius: $radius-md;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all $transition-base;
+  white-space: nowrap;
+  line-height: 1;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+// ─── Truncate Text ─────────────────────────────────────────────────────────
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// ─── Visually Hidden (Accessibility) ──────────────────────────────────────
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ─── Focus Ring ────────────────────────────────────────────────────────────
+@mixin focus-ring($color: var(--color-primary)) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+    border-radius: $radius-sm;
+  }
+}
+
+// ─── Skeleton Loading ──────────────────────────────────────────────────────
+@mixin skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    darken(#f8f8f6, 4%) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+  border-radius: $radius-sm;
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

@@ -1,0 +1,115 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background: var(--color-background);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $space-2xl;
+}
+
+.eyebrow {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: $space-xs;
+}
+
+.title {
+  @include heading($font-size-3xl);
+  margin-bottom: $space-md;
+}
+
+.subtitle {
+  font-size: $font-size-md;
+  color: var(--color-text-secondary);
+  max-width: 520px;
+  margin-inline: auto;
+  line-height: $line-height-relaxed;
+}
+
+// ─── Steps ────────────────────────────────────────────────────────────────
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-xl;
+  position: relative;
+
+  @include desktop { gap: $space-lg; }
+  @include tablet {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.stepNumber {
+  width: 80px;
+  height: 80px;
+  border-radius: $radius-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-lg;
+  flex-shrink: 0;
+}
+
+.connector {
+  display: none;
+
+  @media (min-width: #{$tablet + 1px}) {
+    display: block;
+    position: absolute;
+    top: 40px;
+    left: calc(50% + 50px);
+    right: calc(-50% + 50px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-border) 0%, var(--color-border) 100%);
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--color-border) 0,
+      var(--color-border) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+}
+
+.stepContent {
+  flex: 1;
+}
+
+.stepLabel {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: $space-sm;
+}
+
+.stepTitle {
+  @include heading($font-size-xl, $font-weight-bold);
+  margin-bottom: $space-sm;
+}
+
+.stepDesc {
+  font-size: $font-size-sm;
+  color: var(--color-text-secondary);
+  line-height: $line-height-relaxed;
+  max-width: 280px;
+  margin-inline: auto;
+}
